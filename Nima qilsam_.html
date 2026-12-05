@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nima qilsam?</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2D3FE0;--ink:#FFE45E;--card:#FFE45E;--card-ink:#16206B;--accent:#FF6B5B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A5C;--ink:#FFE45E;--card:#FFE45E;--card-ink:#16206B}}
+:root[data-theme="dark"]{--bg:#141A5C}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Unbounded",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:left}
+main{width:100%;max-width:560px}
+h1{font-weight:800;font-size:clamp(2rem,9vw,3.4rem);line-height:1.05;margin:0 0 20px}
+.card{background:var(--card);color:var(--card-ink);border-radius:28px;padding:28px 24px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.emoji{font-size:3rem;line-height:1}
+.idea{font-weight:500;font-size:clamp(1.15rem,5vw,1.5rem);line-height:1.35;margin:0}
+.time{font-size:.8rem;opacity:.7;margin:0}
+button{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:999px;padding:18px 28px;background:var(--accent);color:#fff;cursor:pointer;width:100%;margin-top:16px;transition:transform .12s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.count{font-size:.8rem;opacity:.8;margin-top:14px}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Nima qilsam?</h1>
+<div class="card" aria-live="polite">
+<div class="emoji" id="e">🎲</div>
+<p class="idea" id="t">Tugmani bosing, tasodifiy g’oya chiqadi.</p>
+<p class="time" id="m"></p>
+</div>
+<button id="b">Tasodifiy g’oya</button>
+<p class="count" id="c">Hozircha 0 ta g’oya ko‘rildi</p>
+</main>
+<script>
+var ideas=[
+["🚶","Telefonni qo‘yib, 10 daqiqa piyoda aylaning.","10 daqiqa"],
+["🍵","Yangi choy damlang va derazadan ko‘chaga qarab o‘tiring.","15 daqiqa"],
+["📞","Yaqinda gaplashmagan do‘stingizga qo‘ng‘iroq qiling.","20 daqiqa"],
+["✍️","Bugun yaxshi bo‘lgan 3 ta narsani yozib qo‘ying.","5 daqiqa"],
+["🧹","Faqat bitta tortmani tartibga keltiring.","10 daqiqa"],
+["🎧","Hech qachon eshitmagan janringizda bitta albom qo‘ying.","40 daqiqa"],
+["🍳","Muzlatgichdagi narsalardan yangi ovqat o‘ylab toping.","30 daqiqa"],
+["📖","Javondagi birinchi kitobni oching va 10 betini o‘qing.","20 daqiqa"],
+["🎨","Qo‘lingizdagi qalam bilan atrofingizdagi narsani chizing.","10 daqiqa"],
+["🧘","5 daqiqa jim o‘tirib, faqat nafasingizga e’tibor bering.","5 daqiqa"],
+["💧","Bir stakan suv iching va cho‘zilib oling.","3 daqiqa"],
+["📸","Uy atrofidan eng qiziq 3 ta burchakni suratga oling.","15 daqiqa"]
+];
+var n=0,last=-1;
+document.getElementById("b").addEventListener("click",function(){
+var i;do{i=Math.floor(Math.random()*ideas.length)}while(i===last);
+last=i;n++;
+document.getElementById("e").textContent=ideas[i][0];
+document.getElementById("t").textContent=ideas[i][1];
+document.getElementById("m").textContent="Vaqt: "+ideas[i][2];
+document.getElementById("c").textContent="Hozircha "+n+" ta g’oya ko‘rildi";
+});
+</script>
+</body>
+</html>
